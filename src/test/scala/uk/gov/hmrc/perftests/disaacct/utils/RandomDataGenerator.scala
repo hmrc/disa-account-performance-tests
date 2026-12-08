@@ -18,18 +18,6 @@ package uk.gov.hmrc.perftests.disaacct.utils
 
 object RandomDataGenerator {
 
-  val reservedReferences: Set[String] =
-    Set("Z1400", "Z1500", "Z1503", "Z0404","Z0202")
-
-  def generateRandomZReference(min: Int, max: Int): String = {
-    require(min <= max, "min must be <= max")
-
-    Iterator
-      .continually {
-        val num = scala.util.Random.nextInt(max - min + 1) + min
-        f"Z$num%04d"
-      }
-      .find(zref => !reservedReferences.contains(zref))
-      .get
-  }
+  def generateRandomZReference(): String =
+    f"Z${scala.util.Random.nextInt(1_000_000)}%06d"
 }
