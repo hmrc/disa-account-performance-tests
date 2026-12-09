@@ -1,6 +1,6 @@
 # disa-account-performance-tests
 
-Performance test suite for the `disa-account-frontend`, using [performance-test-runner](https://github.com/hmrc/performance-test-runner) under the hood.
+Performance tests for `disa-account-frontend` and the `disa-account` client-details endpoints, using [performance-test-runner](https://github.com/hmrc/performance-test-runner).
 
 ## Pre-requisites
 
@@ -14,40 +14,61 @@ Start `DISA_ALL` services as follows:
 sm2 --start DISA_ALL
 ```
 
+For local runs, use a `disa-account` build on port `12105` that exposes
+`/disa-account/client-details/agent-services/:zref`. The client-details journeys
+also use the local `internal-auth` test-only routes and `auth-login-api`.
+
 ### Logging
 
 The default log level for all HTTP requests is set to `WARN`. Configure [logback.xml](src/test/resources/logback.xml) to update this if required.
 
 ### WARNING :warning:
 
-Do **NOT** run a full performance test against staging from your local machine. Please [implement a new performance test job](https://docs.tax.service.gov.uk/mdtp-handbook/documentation/mdtp-test-approach/performance-testing/performance-test-a-microservice/index.html) and execute your job from the dashboard in [Performance Jenkins](https://performance.tools.staging.tax.service.gov.uk).
+Do **NOT** run a full performance test against staging from your local machine. Use
+[Performance Jenkins](https://performance.tools.staging.tax.service.gov.uk).
 
 ## Tests
 
-Run smoke test (locally) as follows:
+Run all four journeys locally with one user per journey: signatory and
+non-signatory account maintenance, ASA client details, and BTA client details.
 
 ```bash
-sbt -Dperftest.runSmokeTest=true -DrunLocal=true gatling:test
+./smoke-run-tests.sh
 ```
 
-Run full performance test (locally) as follows:
+Run formatting checks and the full local performance test at the loads in `journeys.conf`:
 
 ```bash
-sbt -DrunLocal=true gatling:test
+./local-run-tests.sh
 ```
 
-Run smoke test (staging) as follows:
+For the client-details journeys, authentication setup runs before request timing.
+ASA reuses or registers its local internal-auth test token, and BTA reuses a
+session created for the organisation enrolled with `Z1234`.
 
-```bash
-sbt -Dperftest.runSmokeTest=true -DrunLocal=false gatling:test
-```
+### Staging
+
+The `DISA/disa-account-performance-tests` job runs all four journeys against staging.
+Enable `run_smoke_test` to run one user per journey.
+
+The deployed `disa-account` must expose both client-details routes. ASA sends
+Jenkins's injected `INTERNAL_AUTH_TOKEN` as the `Authorization` header. The
+`performance-jenkins` service principal needs `READ` on `disa-account` /
+`client-details`. BTA creates its `Z1234` organisation session through staging
+`auth-login-api`.
 
 ## Scalafmt
+
+Format Scala and sbt files and compile the test suite before committing:
+
+```bash
+sbt precommit
+```
 
 Check all project files are formatted as expected as follows:
 
 ```bash
-sbt scalafmtCheckAll scalafmtCheck
+sbt scalafmtCheckAll scalafmtSbtCheck
 ```
 
 Format `*.sbt` and `project/*.scala` files as follows:

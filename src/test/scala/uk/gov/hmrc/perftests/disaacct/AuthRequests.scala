@@ -21,6 +21,7 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 import uk.gov.hmrc.perftests.disaacct.constants.AppConfig.{authWizardUrl, disaBaseUrl}
+import uk.gov.hmrc.perftests.disaacct.utils.Constants.{INTERNAL_SERVER_ERROR, NOT_FOUND, OK, SEE_OTHER}
 
 object AuthRequests extends ServicesConfiguration {
 
@@ -29,7 +30,7 @@ object AuthRequests extends ServicesConfiguration {
   val getAuthLoginStubPage: HttpRequestBuilder =
     http("Get auth login stub page")
       .get(authWizardUrl)
-      .check(status.is(200))
+      .check(status.is(OK))
 
   def submitLogin(zrefValue: String, redirectionUrl: String, email: String): HttpRequestBuilder =
     http("Sign in as an ISA Manager")
@@ -44,5 +45,5 @@ object AuthRequests extends ServicesConfiguration {
       .formParam("enrolment[0].taxIdentifier[0].name", "ZREF")
       .formParam("enrolment[0].taxIdentifier[0].value", zrefValue)
       .formParam("email", email)
-      .check(status.is(303), status.not(404), status.not(500))
+      .check(status.is(SEE_OTHER), status.not(NOT_FOUND), status.not(INTERNAL_SERVER_ERROR))
 }

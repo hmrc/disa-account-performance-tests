@@ -21,13 +21,14 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 import uk.gov.hmrc.perftests.disaacct.constants.AppConfig.{disaBaseUrl, disaRoute}
+import uk.gov.hmrc.perftests.disaacct.utils.Constants.{OK, SEE_OTHER}
 
 object ProductInformationChangeRequests extends ServicesConfiguration {
 
   val getISAProductsPage: HttpRequestBuilder =
     http("get Change ISA product Page")
       .get(s"$disaBaseUrl$disaRoute/change-products")
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postISAProducts: HttpRequestBuilder =
@@ -37,13 +38,12 @@ object ProductInformationChangeRequests extends ServicesConfiguration {
       .formParam("value[2]", "stocksAndSharesIsas")
       .formParam("value[4]", "innovativeFinanceIsas")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303)
-      )
+      .check(status.is(SEE_OTHER))
 
   val getInnovativeFinancialProductsPage: HttpRequestBuilder =
     http("Get Change Innovative Products Page")
       .get(s"$disaBaseUrl$disaRoute/innovative-financial-products": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postInnovativeFinancialProducts: HttpRequestBuilder =
@@ -52,13 +52,13 @@ object ProductInformationChangeRequests extends ServicesConfiguration {
       .formParam("value[1]", "peerToPeerLoansUsingAPlatformWith36HPermissions")
       .formParam("value[2]", "crowdfundedDebentures")
       .formParam("csrfToken", s"#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
       .check(header("location").is(s"$disaRoute/change-of-circumstances"))
 
   val getPeerToPeerLoansPage: HttpRequestBuilder =
     http("Get Change Peer to Peer Loans Page")
       .get(s"$disaBaseUrl$disaRoute/peer-to-peer-loans": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postPeerToPeerLoansPlatform: HttpRequestBuilder =
@@ -66,13 +66,13 @@ object ProductInformationChangeRequests extends ServicesConfiguration {
       .post(s"$disaBaseUrl$disaRoute/peer-to-peer-loans": String)
       .formParam("value", "Test Platform")
       .formParam("csrfToken", s"#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
       .check(header("location").is(s"$disaRoute/change-of-circumstances"))
 
   val getFcaPlatformNumberPage: HttpRequestBuilder =
     http("Get Change FCA Platform Number Page")
       .get(s"$disaBaseUrl$disaRoute/fca-platform-number": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postFcaPlatformNumber: HttpRequestBuilder =
@@ -80,13 +80,13 @@ object ProductInformationChangeRequests extends ServicesConfiguration {
       .post(s"$disaBaseUrl$disaRoute/fca-platform-number": String)
       .formParam("value", "1234567")
       .formParam("csrfToken", s"#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
       .check(header("location").is(s"$disaRoute/change-of-circumstances"))
 
   val getFcaArticlesPage: HttpRequestBuilder =
     http("Get Change FCA Article Page")
       .get(s"$disaBaseUrl$disaRoute/fca-articles": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postFcaArticlesPage: HttpRequestBuilder =
@@ -94,7 +94,7 @@ object ProductInformationChangeRequests extends ServicesConfiguration {
       .post(s"$disaBaseUrl$disaRoute/fca-articles": String)
       .formParam("value[3]", "article36H")
       .formParam("csrfToken", s"#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
       .check(header("location").is(s"$disaRoute/change-of-circumstances"))
 
 }

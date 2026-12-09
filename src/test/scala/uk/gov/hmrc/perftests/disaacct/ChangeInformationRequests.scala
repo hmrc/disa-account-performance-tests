@@ -21,13 +21,14 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 import uk.gov.hmrc.perftests.disaacct.constants.AppConfig.{disaBaseUrl, disaRoute}
+import uk.gov.hmrc.perftests.disaacct.utils.Constants.{OK, SEE_OTHER}
 
 object ChangeInformationRequests extends ServicesConfiguration {
 
   val getChangeInformationPage: HttpRequestBuilder =
     http("Get Change Information Page")
       .get(s"$disaBaseUrl$disaRoute/change-information")
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postSectionSelectionFromChangeInformationSignatoryPage: HttpRequestBuilder =
@@ -37,9 +38,8 @@ object ChangeInformationRequests extends ServicesConfiguration {
       .formParam("value[1]", "isaProductInformation")
       .formParam("value[2]", "authorisedUsers")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
-      .check(
-        header("location").is(s"$disaRoute/change-of-circumstances").saveAs("ChangeOfCircumstancesSignatoryPage"))
+      .check(status.is(SEE_OTHER))
+      .check(header("location").is(s"$disaRoute/change-of-circumstances").saveAs("ChangeOfCircumstancesSignatoryPage"))
 
   val postSectionSelectionFromChangeInformationNonSignatoryPage: HttpRequestBuilder =
     http("Post section selection From ChangeInformation NonSignatory Page")
@@ -47,24 +47,25 @@ object ChangeInformationRequests extends ServicesConfiguration {
       .formParam("value[0]", "organisationInformation")
       .formParam("value[1]", "authorisedUsers")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
       .check(
-        header("location").is(s"$disaRoute/change-of-circumstances").saveAs("ChangeOfCircumstancesNonSignatoryPage"))
+        header("location").is(s"$disaRoute/change-of-circumstances").saveAs("ChangeOfCircumstancesNonSignatoryPage")
+      )
 
   val getDeclarationForChanges: HttpRequestBuilder =
     http("Get Declaration For Isa Managers Page")
       .get(s"$disaBaseUrl$disaRoute/declaration-for-changes": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postDeclarationForChanges: HttpRequestBuilder =
     http("Post Declaration For Changes")
       .post(s"$disaBaseUrl$disaRoute/declaration-for-changes": String)
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
 
   val getChangesCompletedConfirmation: HttpRequestBuilder =
     http("Get Changes Completed Confirmation Page")
       .get(s"$disaBaseUrl$disaRoute/changes-completed": String)
-      .check(status.is(200))
+      .check(status.is(OK))
 }

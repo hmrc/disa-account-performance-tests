@@ -9,6 +9,4 @@ object Dependencies {
     "com.typesafe.play" %% "play-ws-standalone-json" % "2.2.17" % Test,
     "org.scalatest"     %% "scalatest"               % "3.2.20" % Test
   )
-
-
 }

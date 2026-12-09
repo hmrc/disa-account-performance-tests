@@ -21,10 +21,12 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 import uk.gov.hmrc.perftests.disaacct.constants.AppConfig.{disaBaseUrl, disaRoute}
+import uk.gov.hmrc.perftests.disaacct.utils.Constants.OK
+
 object ChangeOfCircumstancesRequests extends ServicesConfiguration {
 
   val getChangeOfCircumstancesPage: HttpRequestBuilder =
     http("Get Change of Circumstances Page")
       .get(s"$disaBaseUrl$disaRoute/change-of-circumstances")
-      .check(status.is(200))
+      .check(status.is(OK))
 }
