@@ -30,7 +30,7 @@ class DisaAcctSimulation extends PerformanceTestRunner {
 
   setup("ISA-Manager-Account-Signatory-Journey", "ISA Manager Account- DISA Signatory Journey") withRequests (
     getAuthLoginStubPage,
-    submitLogin(generateRandomZReference(1000, 9999),"change-information","signatory@example.com"),
+    submitLogin(generateRandomZReference(), "change-information", "signatory@example.com"),
     getChangeInformationPage,
     postSectionSelectionFromChangeInformationSignatoryPage,
     getChangeOfCircumstancesPage,
@@ -88,7 +88,7 @@ class DisaAcctSimulation extends PerformanceTestRunner {
 
   setup("ISA-Manager-Account-Non-Signatory-Journey", "ISA Manager Account- DISA NonSignatory Journey") withRequests (
     getAuthLoginStubPage,
-    submitLogin(generateRandomZReference(1000, 9999),"change-information","user@test.com"),
+    submitLogin(generateRandomZReference(), "change-information", "user@test.com"),
     getChangeInformationPage,
     postSectionSelectionFromChangeInformationNonSignatoryPage,
     getChangeOfCircumstancesPage,
