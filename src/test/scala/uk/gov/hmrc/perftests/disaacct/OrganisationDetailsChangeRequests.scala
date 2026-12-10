@@ -21,13 +21,14 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 import uk.gov.hmrc.perftests.disaacct.constants.AppConfig.{disaBaseUrl, disaRoute}
+import uk.gov.hmrc.perftests.disaacct.utils.Constants.{OK, SEE_OTHER}
 
 object OrganisationDetailsChangeRequests extends ServicesConfiguration {
 
   val getTradingNameChangePage: HttpRequestBuilder =
     http("Get Trading Name Change Page")
       .get(s"$disaBaseUrl$disaRoute/trading-name": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postTradingNamePage: HttpRequestBuilder =
@@ -35,12 +36,12 @@ object OrganisationDetailsChangeRequests extends ServicesConfiguration {
       .post(s"$disaBaseUrl$disaRoute/trading-name": String)
       .formParam("value", "Trading Name")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
 
   val getEnterYourOrganisationAddressPage: HttpRequestBuilder =
     http("Get Enter Your Organisation Address Page")
       .get(s"$disaBaseUrl$disaRoute/enter-your-organisation-address": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postEnterYourOrganisationAddressPage: HttpRequestBuilder =
@@ -51,12 +52,12 @@ object OrganisationDetailsChangeRequests extends ServicesConfiguration {
       .formParam("townOrCity", "Test town")
       .formParam("postcode", "ZZ22 2ZZ")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
 
   val getOrganisationTelephoneNumberPage: HttpRequestBuilder =
     http("Get Organisation Telephone Number Page")
       .get(s"$disaBaseUrl$disaRoute/organisation-telephone-number": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postOrganisationTelephoneNumberPage: HttpRequestBuilder =
@@ -64,12 +65,12 @@ object OrganisationDetailsChangeRequests extends ServicesConfiguration {
       .post(s"$disaBaseUrl$disaRoute/organisation-telephone-number": String)
       .formParam("value", "09393939393")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
 
   val getOrganisationEmailAddressPage: HttpRequestBuilder =
     http("Get Organisation Email Address Page")
       .get(s"$disaBaseUrl$disaRoute/organisation-email-address": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postOrganisationEmailAddressPage: HttpRequestBuilder =
@@ -77,7 +78,7 @@ object OrganisationDetailsChangeRequests extends ServicesConfiguration {
       .post(s"$disaBaseUrl$disaRoute/organisation-email-address": String)
       .formParam("value", "codesent@sendcode.com")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
       .check(
         header("location").is(s"$disaRoute/email-verification-code").saveAs("EmailVerificationCode")
       )
@@ -85,7 +86,7 @@ object OrganisationDetailsChangeRequests extends ServicesConfiguration {
   val getEmailVerificationCodePage: HttpRequestBuilder =
     http("Get Email Verification Code Page")
       .get(s"$disaBaseUrl$disaRoute/email-verification-code": String)
-      .check(status.is(200))
+      .check(status.is(OK))
       .check(css("input[name=csrfToken]", "value").saveAs("csrfToken"))
 
   val postEmailVerificationCodePage: HttpRequestBuilder =
@@ -93,6 +94,6 @@ object OrganisationDetailsChangeRequests extends ServicesConfiguration {
       .post(s"$disaBaseUrl$disaRoute/email-verification-code": String)
       .formParam("value", "ABCDEF")
       .formParam("csrfToken", "#{csrfToken}")
-      .check(status.is(303))
+      .check(status.is(SEE_OTHER))
 
 }

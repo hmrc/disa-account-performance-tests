@@ -19,9 +19,12 @@ package uk.gov.hmrc.perftests.disaacct.constants
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 
 object AppConfig extends ServicesConfiguration {
-  val disaBaseUrl: String                  = baseUrlFor("disa-account-frontend")
-  val disaRoute: String                    = "/manage-isas-account"
-  val authHost: String                     = baseUrlFor("auth-login-api")
-  val authWizardUrl: String                = s"$authHost/auth-login-stub/gg-sign-in"
+  val disaBaseUrl: String   = baseUrlFor("disa-account-frontend")
+  val disaRoute: String     = "/manage-isas-account"
+  val authWizardUrl: String = s"${baseUrlFor("auth-login-stub")}/auth-login-stub/gg-sign-in"
 
+  lazy val clientDetailsUrl: String      = s"${baseUrlFor("disa-account")}/disa-account/client-details"
+  lazy val sessionLoginUrl: String       = s"${baseUrlFor("auth-login-api")}/government-gateway/session/login"
+  lazy val internalAuthTokenUrl: String  = s"${baseUrlFor("internal-auth")}/test-only/token"
+  lazy val internalAuthTestToken: String = readProperty("services.internal-auth.testToken")
 }
